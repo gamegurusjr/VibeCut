@@ -1,0 +1,68 @@
+{
+  "name": "vibecut",
+  "productName": "VibeCut",
+  "version": "1.0.0",
+  "description": "VibeCut - a fast, free video editor",
+  "author": "VibeCut",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "node copy-app.js && electron .",
+    "prepare-app": "node copy-app.js",
+    "dist:portable": "node copy-app.js && electron-builder --win portable --x64 -c.directories.output=../EXE/Portable",
+    "dist:installer": "node copy-app.js && electron-builder --win nsis --x64 -c.directories.output=../EXE/Installer",
+    "dist": "npm run dist:portable && npm run dist:installer"
+  },
+  "build": {
+    "appId": "com.vibecut.editor",
+    "productName": "VibeCut",
+    "copyright": "VibeCut",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VibeCut",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "VibeCut-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "VibeCut-Portable-${version}.exe"
+    },
+    "fileAssociations": [
+      {
+        "ext": "vibecut",
+        "name": "VibeCut Project",
+        "description": "VibeCut project",
+        "icon": "build/icon.ico",
+        "role": "Editor"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
